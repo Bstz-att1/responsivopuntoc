@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño Adaptativo - Mobile First</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+            <ul class="menu" id="menu">
+                <li><a href="#fondo">Fondo</a></li>
+                <li><a href="#formulario">Formulario</a></li>
+                <li><a href="#tarjetas">Tarjetas</a></li>
+                <li><a href="#imagen">Imagen</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="fondo">
+            <h1>Cambio de Fondo</h1>
+            <p>El fondo cambia según el tamaño de pantalla.</p>
+        </section>
+
+        <section id="formulario">
+            <h2>Formulario Adaptativo</h2>
+            <form>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje"></textarea>
+                </div>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+
+        <section id="tarjetas">
+            <h2>Tarjetas que se Apilan</h2>
+            <div class="tarjetas-container">
+                <div class="tarjeta">
+                    <h3>Tarjeta 1</h3>
+                    <p>Contenido de la tarjeta 1.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tarjeta 2</h3>
+                    <p>Contenido de la tarjeta 2.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tarjeta 3</h3>
+                    <p>Contenido de la tarjeta 3.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="imagen">
+            <h2>Imagen Adaptativa</h2>
+            <picture>
+                <source media="(min-width: 1200px)" srcset="galeria/imagenes/goku_normal.webp">
+                <source media="(min-width: 768px)" srcset="galeria/imagenes/vegeta_normal.webp">
+                <img src="galeria/imagenes/gohan.webp" alt="Personaje">
+            </picture>
+        </section>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
